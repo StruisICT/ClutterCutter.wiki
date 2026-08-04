@@ -19,6 +19,20 @@ cargo run --bin cluttercutter-cli -- --top-n 20 C:\Users
 
 Keep the tree `cargo fmt`-clean and `cargo clippy --release`-clean.
 
+### Tests & coverage
+
+```powershell
+cd rust
+cargo test                       # unit tests for the logic modules
+```
+
+The GUI is a large body of `unsafe` Win32 code (window procedures, GDI, list-view messages) that can't be meaningfully unit-tested without a live desktop, so the tests target the **pure logic** instead: byte/size/count formatting, the top-/oldest-files heap queries, temp-location discovery, the directory walker, and the MFT record/data-run parsers. Coverage on those modules runs high (formatting and types at 100%, analysis ~95%, the walker ~87%, temp ~83%). To measure it yourself:
+
+```powershell
+cargo install cargo-llvm-cov      # one-time
+cargo llvm-cov --lib --summary-only
+```
+
 ## C# build
 
 You only need a Windows machine — the .NET Framework 4 C# compiler ships with Windows; no Visual Studio or SDK install required.
