@@ -2,8 +2,9 @@
 
 ## Scanning
 
-- Click a **drive card** in the left sidebar to scan that drive, or **Scan all drives** to scan every volume in parallel — results stream in per drive as each finishes.
+- **Scan all drives** scans every volume in parallel — results stream in per drive as each finishes, and each drive card shows a **live progress percentage** while it works.
 - ClutterCutter also **auto-scans on startup**, so it opens straight into a populated view.
+- Click a **drive card** in the left sidebar to jump to that drive. If it was already scanned (the startup sweep or a prior *Scan all drives*), ClutterCutter **drills straight into the cached results** with no rescan; it only re-scans a drive that hasn't been scanned yet.
 - Press **`F5`** to re-scan the last target; **`Esc`** stops a running scan.
 
 ## The table
@@ -14,10 +15,17 @@ The main table lists the selected folder's contents — subfolders first, then f
 |---|---|
 | **Name** | Folder / file, with an icon |
 | **% of parent** | A bar showing this item's share of its parent's size |
+| **Free** | A bar and amount showing free space left on the disk this item lives on |
 | **Size** | Total size (including sub-items, for folders) |
 | **Own size** | Bytes in this folder's own files, excluding sub-folders |
 | **Files / Folders** | Counts under this item |
 | **Modified** | Last-modified date |
+
+Every column except **Name** and **Size** can be hidden from **[Settings](#settings)** — each has an ⓘ hover tooltip there explaining what it shows.
+
+## Search
+
+Type in the **search box** in the top bar to filter across everything in the current scan by name. Matching files and folders are listed live as you type, each with its full path. Clear the box — or start a new scan — to return to the normal folder view.
 
 ## Navigating
 
@@ -57,6 +65,21 @@ Open in Explorer · Copy path · Open Command Prompt here · Move to Recycle Bin
 | `Backspace` | Go to the parent folder |
 | `Del` | Move selected item(s) to the Recycle Bin |
 
+## Settings
+
+Open **File → Settings…** for a themed settings window where you choose the program's defaults. Changes apply live and save automatically (close with the × or `Esc`). You can set:
+
+- **Appearance** — theme (Light / Dark / Auto) and size units (binary `KiB`/`MiB` or decimal `KB`/`MB`).
+- **Startup** — which side-panel view opens by default, and whether to auto-scan all drives on launch.
+- **Behaviour** — confirm before recycling, and whether to show the drives sidebar.
+- **Columns** — which of the optional table columns to show (Name and Size are always shown); each row has an ⓘ tooltip describing the column.
+
+Settings live in `%APPDATA%\ClutterCutter\settings.cfg`.
+
+## Updates
+
+**Help → About** shows the version and a **Check for updates** link. It asks GitHub for the latest release and, if a newer one exists, points you at `winget upgrade StruisICT.ClutterCutter` or the releases page. It never downloads or runs anything itself — checking is a one-click, opt-in action.
+
 ## Theme
 
-A **Light / Dark / Auto** theme follows the Windows system theme by default; toggle it from the **Theme** menu or the slider in the top-right. Your window size is remembered between launches.
+A **Light / Dark / Auto** theme follows the Windows system theme by default; toggle it from the **Theme** menu, the slider in the top-right, or **Settings**. Your window size is remembered between launches.

@@ -21,7 +21,9 @@ When the MFT path isn't available — a non-NTFS drive, running without elevatio
 
 ## Scan all drives
 
-**Scan all drives** scans every **fixed and removable** volume, each on its own worker thread (volumes are independent, so this is safe and the wall-clock time is about the slowest single drive, not the sum). Drives are appended to the "All drives" overview one at a time as they finish, so you see results immediately. **Mapped network drives are not** included in the sweep — scan a UNC path or a network location explicitly if you need it.
+**Scan all drives** scans every **fixed and removable** volume, each on its own worker thread (volumes are independent, so this is safe and the wall-clock time is about the slowest single drive, not the sum). Drives are appended to the "All drives" overview one at a time as they finish, so you see results immediately, and each drive card shows a **live progress percentage** as its scan advances. **Mapped network drives are not** included in the sweep — scan a UNC path or a network location explicitly if you need it.
+
+Once a drive has been scanned, clicking its sidebar card **reuses the in-memory results** and drills straight in — no rescan. A drive is only re-scanned when it hasn't been scanned yet, or when you explicitly refresh with `F5`.
 
 ## Large / slow arrays (NAS, DAS, multi-TB volumes)
 

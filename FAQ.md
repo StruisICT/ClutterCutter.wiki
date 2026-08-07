@@ -35,4 +35,8 @@ See [Installation](Installation).
 
 ### Where are settings stored?
 
-The window size is remembered in `%APPDATA%\ClutterCutter\window.cfg`.
+Everything lives under `%APPDATA%\ClutterCutter\`: your preferences (theme, size units, default panel, which columns to show, and the other **File → Settings** options) in `settings.cfg`, the window size in `window.cfg`, and the table's sort column/direction in `sort.cfg`.
+
+### How do I check for a newer version?
+
+**Help → About → Check for updates** asks GitHub for the latest release and tells you if a newer one is out, pointing you at `winget upgrade StruisICT.ClutterCutter` or the releases page. It's opt-in and never downloads or runs anything on its own.
