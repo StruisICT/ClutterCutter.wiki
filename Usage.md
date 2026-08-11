@@ -35,13 +35,31 @@ Type in the **search box** in the top bar to filter across everything in the cur
 
 ## Side-panel views
 
-Open the side panel from the **View** menu; then use the three icon buttons in the panel's header to switch between:
+Open the side panel from the **View** menu; then use the icon buttons in the panel's header to switch between:
 
 - **Top largest files** — the biggest files anywhere in the scan.
 - **Oldest files** — by last-modified date.
 - **Safe-to-delete temp files** — known temp/cache locations, with a **Recycle all** button.
+- **System cleanup** — reclaimable Windows system space (see below).
 
 The panel can be **detached** into its own floating window, and there's a draggable splitter between it and the table.
+
+## System cleanup
+
+Because ClutterCutter reads the raw NTFS Master File Table, it sees big system files that Explorer hides — shadow copies under **System Volume Information** (System Restore / "previous versions"), the **page**, **hibernation** and **swap** files, the **WinSxS** component store, and NTFS metadata. These are large but **must not be hand-deleted**, so:
+
+- They're **kept out of the Top/Oldest file lists** by default (turn *Show protected system files* on in **[Settings](#settings)** to include them).
+- The **System cleanup** view lists the reclaimable categories found in your scan, each with its size and a button that opens the *correct* built-in Windows tool — Windows performs the destructive step with its own confirmation/UAC:
+
+| Category | Button | Opens |
+|---|---|---|
+| Restore points & shadow copies | Manage… | System Protection |
+| Recycle Bin | Empty | Empties it (Windows confirms) |
+| Windows component store (WinSxS) | Clean up… | Disk Cleanup |
+| Page / swap file | Settings… | Virtual Memory settings |
+| Hibernation file | How to… | `powercfg /hibernate off` guidance |
+
+ClutterCutter never deletes these itself, and only the Recycle Bin is emptied in-app — everything else hands you to the matching Windows dialog.
 
 ## Deleting
 
@@ -71,7 +89,7 @@ Open **File → Settings…** for a themed settings window where you choose the 
 
 - **Appearance** — theme (Light / Dark / Auto) and size units (binary `KiB`/`MiB` or decimal `KB`/`MB`).
 - **Startup** — which side-panel view opens by default, and whether to auto-scan all drives on launch.
-- **Behaviour** — confirm before recycling, and whether to show the drives sidebar.
+- **Behaviour** — confirm before recycling, whether to show the drives sidebar, and whether to *show protected system files* in the file lists (off by default — see [System cleanup](#system-cleanup)).
 - **Columns** — which of the optional table columns to show (Name and Size are always shown); each row has an ⓘ tooltip describing the column.
 
 Settings live in `%APPDATA%\ClutterCutter\settings.cfg`.

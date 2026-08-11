@@ -16,6 +16,10 @@ The binaries are currently **unsigned**, and the app requests admin + reads the 
 
 Nothing until you say so. That view lists known temp/cache locations; you pick what to recycle (multi-select, or **Recycle all**). Everything goes to the **Recycle Bin**, so it's recoverable.
 
+### There are huge files under "System Volume Information" — can I delete them?
+
+No, not directly — and by default you won't even see them in the file lists. Those are **Volume Shadow Copies** (System Restore points / "previous versions"). Along with the page/hibernation/swap files, WinSxS and NTFS metadata, they're protected system data that's hidden from the Top/Oldest lists. To reclaim that space safely, use the **System cleanup** view, which sends you to the right built-in Windows tool (System Protection, Disk Cleanup, Virtual Memory settings…). See [Usage → System cleanup](Usage#system-cleanup). You can un-hide these files with *Show protected system files* in Settings.
+
 ### Does deleting trigger a full rescan?
 
 No. Recycling updates the view **in place** on a background thread — the sizes along the path adjust with no freeze and no rescan.
