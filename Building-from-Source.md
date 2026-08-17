@@ -1,8 +1,8 @@
 # Building from source
 
-ClutterCutter ships as two implementations of the same app — the **Rust** build (the primary, winget-packaged one) and the original **C#** build. CI builds both on every push. Contributors should read [`AGENTS.md`](https://github.com/StruisICT/ClutterCutter/blob/main/AGENTS.md) for the full dev workflow, architecture, and conventions.
+ClutterCutter is written in **Rust**. (The original C# implementation was removed in v0.9.2 — Rust is now the one and only build.) Contributors should read [`AGENTS.md`](https://github.com/StruisICT/ClutterCutter/blob/main/AGENTS.md) for the full dev workflow, architecture, and conventions.
 
-## Rust build (primary)
+## Building
 
 Needs the Rust stable toolchain.
 
@@ -10,6 +10,8 @@ Needs the Rust stable toolchain.
 cd rust
 cargo build --release   # -> rust/target/release/cluttercutter.exe
 ```
+
+The release build is copied to **`ClutterCutter.exe`** — the single, self-contained executable that ships on the releases page and via winget.
 
 There's also a console harness for testing the scanners without the GUI:
 
@@ -33,19 +35,10 @@ cargo install cargo-llvm-cov      # one-time
 cargo llvm-cov --lib --summary-only
 ```
 
-## C# build
+## Cross-platform (in progress)
 
-You only need a Windows machine — the .NET Framework 4 C# compiler ships with Windows; no Visual Studio or SDK install required.
-
-```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" `
-    -nologo -target:winexe -optimize+ -platform:anycpu `
-    -reference:System.Windows.Forms.dll -reference:System.Drawing.dll `
-    -reference:System.dll -reference:System.Core.dll `
-    -reference:Microsoft.VisualBasic.dll `
-    -win32icon:ClutterCutter.ico -out:ClutterCutter.exe ClutterCutter.cs
-```
+The native GUI is built on `unsafe` Win32 and is **Windows-only** today. Work toward a cross-platform build is underway: the portable scan core now compiles for Linux, and the `cluttercutter-cli` console tool (above) runs there. A cross-platform egui GUI is **planned but not yet shipped** — for now the desktop app remains Windows-only.
 
 ## CI & releases
 
-GitHub Actions reproduces both builds on every push (`.github/workflows/build.yml`). Releases are managed by [release-please](https://github.com/googleapis/release-please) under [Semantic Versioning](https://semver.org): conventional-commit messages on `main` keep an open release PR up to date; merging it tags the version and creates the GitHub Release. The winget manifest for each version is generated automatically and the [winget](https://github.com/StruisICT/ClutterCutter/tree/main/winget) folder is submitted to the community repository. See the [`README`](https://github.com/StruisICT/ClutterCutter#releasing) for the full procedure.
+GitHub Actions reproduces the build on every push (`.github/workflows/build.yml`). Releases are managed by [release-please](https://github.com/googleapis/release-please) under [Semantic Versioning](https://semver.org): conventional-commit messages on `main` keep an open release PR up to date; merging it tags the version and creates the GitHub Release. The winget manifest for each version is generated automatically and the [winget](https://github.com/StruisICT/ClutterCutter/tree/main/winget) folder is submitted to the community repository. See the [`README`](https://github.com/StruisICT/ClutterCutter#releasing) for the full procedure.

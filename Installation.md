@@ -11,14 +11,9 @@ winget install StruisICT.ClutterCutter
 winget upgrade StruisICT.ClutterCutter   # later, to update
 ```
 
-winget installs `ClutterCutter-rust.exe` as a **portable** package (under `%LOCALAPPDATA%\Microsoft\WinGet\Packages\...`) and adds it to `PATH` as the `cluttercutter` alias, so you can also launch it from a terminal.
+winget uses the **portable** install type: it copies `ClutterCutter.exe` (under `%LOCALAPPDATA%\Microsoft\WinGet\Packages\...`) and registers a `cluttercutter` alias on `PATH`, so you can also launch it from a terminal. It's not an MSI — nothing is installed into Program Files and there's no uninstaller entry beyond winget's own.
 
-Or download from the releases page and just run the `.exe` — two builds of the same app are attached:
-
-| Build | Notes |
-|---|---|
-| `ClutterCutter-rust.exe` | Rust build. No runtime dependency. This is the winget build. |
-| `ClutterCutter.exe` | Original C# build. Needs the in-box .NET Framework 4 (present on every modern Windows). |
+Or download from the releases page and just run it — the release attaches a single **portable `ClutterCutter.exe`**: one self-contained executable with no runtime dependency. It's not an installer; run it directly from wherever you saved it.
 
 On first run, ClutterCutter offers a one-click UAC relaunch so it can use the NTFS **MFT fast path** — see [Scanning & performance](Scanning-and-Performance).
 

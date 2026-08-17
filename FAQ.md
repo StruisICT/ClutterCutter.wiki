@@ -26,7 +26,7 @@ No. Recycling updates the view **in place** on a background thread — the sizes
 
 ### Which download should I use?
 
-`ClutterCutter-rust.exe` (no runtime needed) for most people — it's the winget build. `ClutterCutter.exe` is the C# build and needs the in-box .NET Framework 4. Both are the same app.
+There's just one: **`ClutterCutter.exe`**, a single self-contained portable executable with no runtime dependency. Grab it from the releases page, or install it with winget. (As of v0.9.2 the app is Rust-only — the old C# build has been removed.)
 
 ### How do I install / update via winget?
 
