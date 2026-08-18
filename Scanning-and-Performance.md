@@ -1,6 +1,6 @@
 # Scanning & performance
 
-ClutterCutter picks the fastest scan method available for each drive.
+ClutterCutter picks the fastest scan method available for each drive. On **Windows** that means the NTFS **MFT fast path** where possible, with a `FindFirstFileEx` walker as the fallback. On **Linux / macOS** the portable GUI shares the same scan engine but always uses a portable `std::fs` walker — there's no MFT fast path off Windows.
 
 ## MFT fast path (NTFS + Administrator)
 

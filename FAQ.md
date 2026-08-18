@@ -2,7 +2,7 @@
 
 ### Why does it ask for administrator rights?
 
-As Administrator on an NTFS drive, ClutterCutter reads the **Master File Table** directly, which is far faster than walking the filesystem — see [Scanning & performance](Scanning-and-Performance). Without elevation it falls back to a slower walker that still works. You can decline elevation.
+On **Windows**, as Administrator on an NTFS drive, ClutterCutter reads the **Master File Table** directly, which is far faster than walking the filesystem — see [Scanning & performance](Scanning-and-Performance). Without elevation it falls back to a slower walker that still works. You can decline elevation. The Linux build doesn't use this path — it always scans with the portable walker, unprivileged.
 
 ### Why do the file/folder counts differ from other tools?
 
@@ -26,7 +26,7 @@ No. Recycling updates the view **in place** on a background thread — the sizes
 
 ### Which download should I use?
 
-There's just one: **`ClutterCutter.exe`**, a single self-contained portable executable with no runtime dependency. Grab it from the releases page, or install it with winget. (As of v0.9.2 the app is Rust-only — the old C# build has been removed.)
+On **Windows**, **`ClutterCutter.exe`** — a single self-contained portable executable with no runtime dependency. Grab it from the releases page, or install it with winget. On **Linux (x86_64)**, `ClutterCutter-linux-x86_64.tar.gz` — extract it and run `./cluttercutter-gui`. On **macOS** there's no prebuilt binary; [build from source](Building-from-Source). All are the same app sharing one Rust scan engine. (winget installs the Windows build only.) See [Installation](Installation).
 
 ### How do I install / update via winget?
 
