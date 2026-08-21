@@ -26,7 +26,7 @@ No. Recycling updates the view **in place** on a background thread — the sizes
 
 ### Which download should I use?
 
-On **Windows**, **`ClutterCutter.exe`** — a single self-contained portable executable with no runtime dependency. Grab it from the releases page, or install it with winget. On **Linux (x86_64)**, `ClutterCutter-linux-x86_64.tar.gz` — extract it and run `./cluttercutter-gui`. On **macOS** there's no prebuilt binary; [build from source](Building-from-Source). All are the same app sharing one Rust scan engine. (winget installs the Windows build only.) See [Installation](Installation).
+On **Windows**, **`ClutterCutter.exe`** — a single self-contained portable executable with no runtime dependency. Grab it from the releases page, or install it with winget. Deploying across a fleet? Use the **`ClutterCutter.msi`** installer instead (silent-install for GPO / SCCM / Intune) — see [Installation → Enterprise / network deployment](Installation#enterprise--network-deployment-msi). On **Linux (x86_64)**, `ClutterCutter-linux-x86_64.tar.gz` — extract it and run `./cluttercutter-gui`. On **macOS** there's no prebuilt binary; [build from source](Building-from-Source). All are the same app sharing one Rust scan engine. (winget installs the Windows portable build only, not the MSI.) See [Installation](Installation).
 
 ### How do I install / update via winget?
 
